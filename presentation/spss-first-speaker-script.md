@@ -8,7 +8,7 @@ Read the paragraphs aloud. The slide labels are cues.
 
 ### Slide 1: Opening
 
-We’re Ali Omar and Abdallah Mestrah from Lebanese University. Dr. Kassem Danash supervised this study. We looked at whether study conditions and generative AI use can help us estimate students’ current burnout.
+We’re Ali Omar and Abdallah Mestrah from Lebanese University. Dr. Kassem Danach supervised this study. We looked at whether study conditions and generative AI use can help us estimate students’ current burnout.
 
 ### Slide 2: Research questions
 
