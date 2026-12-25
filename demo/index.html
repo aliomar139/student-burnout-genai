@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Student burnout study: try the two models</title>
+  <meta name="description" content="Answer eight survey questions, see what two burnout warning models say, and see how often their warnings are wrong. A research demo, not a diagnosis.">
+  <meta property="og:title" content="One question about workload did as well as eight">
+  <meta property="og:description" content="Try two burnout warning models from a study of 97 students, and see how often they get it wrong.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aliomar139.github.io/student-burnout-genai/">
+  <meta property="og:image" content="https://aliomar139.github.io/student-burnout-genai/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#try">Skip to the questions</a>
+  <header class="hero">
+    <div class="wrap nav">
+      <strong>Student burnout study</strong>
+      <nav aria-label="Study documents">
+        <a href="https://github.com/aliomar139/student-burnout-genai/blob/main/results/25-random-forest-validation-report.md">Report</a>
+        <a href="https://github.com/aliomar139/student-burnout-genai/blob/main/paper/md/manuscript.md">Paper</a>
+        <a href="slides.html">Slides</a>
+        <a href="https://github.com/aliomar139/student-burnout-genai">Code</a>
+      </nav>
+    </div>
+    <div class="wrap split">
+      <div>
+        <h1>One question about workload did as well as eight</h1>
+        <p class="lead">We asked 97 students about their studies, sleep and AI use, then tested whether the answers could flag high burnout scores. Try both models and see how often they get it wrong.</p>
+        <p class="notice">This is a research demo. It cannot diagnose burnout.</p>
+        <a class="button primary" href="#try">Answer the questions</a>
+      </div>
+      <div class="explorer">
+        <svg id="dots" viewBox="0 0 400 400" role="img" aria-label="97 dots, one for each student in the study. The dots show totals, not real people."></svg>
+        <ul class="key">
+          <li><i class="found"></i>High scorer found</li>
+          <li><i class="missed"></i>High scorer missed</li>
+          <li><i class="false"></i>Flagged by mistake</li>
+          <li><i class="rest"></i>Correctly left alone</li>
+        </ul>
+        <label for="level">How easily should the eight-question model warn?</label>
+        <input id="level" type="range" min="0" max="100" value="65" disabled>
+        <div class="ends"><span>Rarely</span><span>Always</span></div>
+        <p class="counts"><span id="counts">Loading the results</span></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap try" id="try" tabindex="-1">
+      <div>
+        <h2>Try both models</h2>
+        <p class="intro">Use your own answers or a made-up example. Answers stay in your browser and are not saved.</p>
+        <div class="actions">
+          <button class="button" id="example" type="button">Fill in an example</button>
+          <button class="button" id="clear" type="button">Clear answers</button>
+        </div>
+        <form id="questions" autocomplete="off">
+        <fieldset>
+          <legend>What level of financial strain do you feel regarding your university studies (tuition, textbooks, transportation, living expenses)?</legend>
+          <div class="options">
+            <label><input type="radio" name="financial_strain" value="1">1<span class="sr"> out of 5, no strain</span></label>
+            <label><input type="radio" name="financial_strain" value="2">2<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="financial_strain" value="3">3<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="financial_strain" value="4">4<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="financial_strain" value="5">5<span class="sr"> out of 5, severe strain</span></label>
+          </div>
+          <div class="ends" aria-hidden="true"><span>No strain</span><span>Severe strain</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>How frequently do you use Generative AI tools (e.g., ChatGPT, Claude, Gemini, DeepSeek) for your academic work?</legend>
+          <div class="options">
+            <label><input type="radio" name="ai_frequency" value="1">1<span class="sr"> out of 5, never</span></label>
+            <label><input type="radio" name="ai_frequency" value="2">2<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="ai_frequency" value="3">3<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="ai_frequency" value="4">4<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="ai_frequency" value="5">5<span class="sr"> out of 5, daily</span></label>
+          </div>
+          <div class="ends" aria-hidden="true"><span>Never</span><span>Daily</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>I feel unprepared or unable to complete my academic assignments without using AI tools.</legend>
+          <div class="options">
+            <label><input type="radio" name="ai_dependence" value="1">1<span class="sr"> out of 5, strongly disagree</span></label>
+            <label><input type="radio" name="ai_dependence" value="2">2<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="ai_dependence" value="3">3<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="ai_dependence" value="4">4<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="ai_dependence" value="5">5<span class="sr"> out of 5, strongly agree</span></label>
+          </div>
+          <div class="ends" aria-hidden="true"><span>Strongly disagree</span><span>Strongly agree</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>I rely on AI to generate ideas, structures, or answers rather than thinking through them on my own.</legend>
+          <div class="options">
+            <label><input type="radio" name="ai_offloading" value="1">1<span class="sr"> out of 5, strongly disagree</span></label>
+            <label><input type="radio" name="ai_offloading" value="2">2<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="ai_offloading" value="3">3<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="ai_offloading" value="4">4<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="ai_offloading" value="5">5<span class="sr"> out of 5, strongly agree</span></label>
+          </div>
+          <div class="ends" aria-hidden="true"><span>Strongly disagree</span><span>Strongly agree</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>On average, how many hours per week do you spend on independent study outside of class?</legend>
+          <div class="options words">
+            <label><input type="radio" name="study_hours_code" value="1">Less than 5 hours</label>
+            <label><input type="radio" name="study_hours_code" value="2">5 to 10 hours</label>
+            <label><input type="radio" name="study_hours_code" value="3">11 to 20 hours</label>
+            <label><input type="radio" name="study_hours_code" value="4">More than 20 hours</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>My current academic workload feels heavy and overwhelming.</legend>
+          <div class="options">
+            <label><input type="radio" name="workload" value="1">1<span class="sr"> out of 5, strongly disagree</span></label>
+            <label><input type="radio" name="workload" value="2">2<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="workload" value="3">3<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="workload" value="4">4<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="workload" value="5">5<span class="sr"> out of 5, strongly agree</span></label>
+          </div>
+          <div class="ends" aria-hidden="true"><span>Strongly disagree</span><span>Strongly agree</span></div>
+        </fieldset>
+        <fieldset>
+          <legend>What is your average nightly sleep duration during the university semester?</legend>
+          <div class="options words">
+            <label><input type="radio" name="sleep_duration_code" value="1">Less than 5 hours</label>
+            <label><input type="radio" name="sleep_duration_code" value="2">5 to 6 hours</label>
+            <label><input type="radio" name="sleep_duration_code" value="3">7 to 8 hours</label>
+            <label><input type="radio" name="sleep_duration_code" value="4">More than 8 hours</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>I feel supported by my university administration and instructors when facing academic difficulties.</legend>
+          <div class="options">
+            <label><input type="radio" name="university_support" value="1">1<span class="sr"> out of 5, strongly disagree</span></label>
+            <label><input type="radio" name="university_support" value="2">2<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="university_support" value="3">3<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="university_support" value="4">4<span class="sr"> out of 5</span></label>
+            <label><input type="radio" name="university_support" value="5">5<span class="sr"> out of 5, strongly agree</span></label>
+          </div>
+          <div class="ends" aria-hidden="true"><span>Strongly disagree</span><span>Strongly agree</span></div>
+        </fieldset>
+        </form>
+      </div>
+      <aside class="result" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <div id="result" aria-live="polite">
+          <noscript><p>This page needs JavaScript to run the models.</p></noscript>
+        </div>
+        <p class="support">If you are struggling, talk to someone you trust, your university's support service or a doctor, whatever this page says.</p>
+      </aside>
+    </section>
+
+    <section class="wrap compare">
+      <h2>How the models compared</h2>
+      <p class="intro">Averages from five rounds of cross-validation on the same 97 students. Seventeen of them had a high burnout score.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Model comparison table">
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">High scorers found, of 17</th><th scope="col">Flagged by mistake, of 80</th><th scope="col">Warnings that were right</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Workload question alone</th><td>16.0</td><td>28.0</td><td>36%</td></tr>
+            <tr><th scope="row">Eight questions, random forest</th><td>14.8</td><td>28.0</td><td>35%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">The gap between the models is small enough to be chance. The slider at the top applies one warning level to every round, while the tested model chose its level separately each time, so their counts differ a little.</p>
+    </section>
+
+    <section class="wrap limits">
+      <h2>What this can and cannot tell you</h2>
+      <div><h3>Small sample</h3><p>97 students answered one survey, mainly reached through WhatsApp contacts and peers. We have not tested the models on new students.</p></div>
+      <div><h3>Many false warnings</h3><p>About two in three warnings were wrong, for both models. "No warning" does not mean you are fine.</p></div>
+      <div><h3>Our own cutoff</h3><p>High means 4 or more out of 5 on this study's scale. It is not a medical threshold.</p></div>
+      <div><h3>A rebuilt model</h3><p>The original file was lost. This one follows the recorded recipe, and the figures come from testing that recipe.</p></div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Ali Omar and Abdallah Mestrah, supervised by Dr. Kassem Danach, Lebanese University</p>
+    <p><a href="https://github.com/aliomar139/student-burnout-genai">Code and data notes on GitHub</a></p>
+  </footer>
+</body>
+</html>

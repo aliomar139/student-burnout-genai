@@ -22,14 +22,6 @@ No source dataset, selected recipe, final-model threshold or historical results 
 - **A final classifier artifact was documented in the previous working copy, but is missing here:** `results/23-selected-random-forest.joblib` and `selected-rf-metadata.json`. Its recorded fit includes preprocessing and a 100-tree RF, fitted on all 97 real students after training-only selection: depth 3, min leaf 10, High weight 2, threshold .35, augmentation ratio 0. No synthetic rows entered that final fit. The score-regression blend remains unexported. CV metrics describe the research procedure, not an independent evaluation of an all-data artifact.
 - PCA/PLS, interaction and dependent mixed loss-tuning artifacts were deliberately deleted on 16 November. Their recorded methods/results remain. Do not restore them without a request.
 
-## 2. How to continue with the user
-
-Explain in simple words, short sections and concrete examples. Define metrics before interpreting them. The user repeatedly requested step-by-step, ADHD-friendly explanations.
-
-Explain the plan before substantial new experiments. Preserve current results and place authorized comparisons in separate folders. Report actual results and trade-offs. Reproducing the existing 87.1% RF is not a new improvement. Do not guarantee better metrics or describe synthetic profiles as independent real students.
-
-The user wants to discuss unsuccessful experiments honestly in the paper and presentation. Keep important methods/results documented, while grouping repetitive parameter trials. Do not run another experiment, delete more files, commit or push just because this handoff mentions possible future work. Follow the next user request and applicable repository instructions.
-
 ## 3. Read these files
 
 Current repository root: `C:\Users\user\Desktop\M2-Porjects\ResearchBurnout`. Older paths below belong to the previous working copy.

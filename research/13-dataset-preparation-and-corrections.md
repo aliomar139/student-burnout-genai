@@ -12,7 +12,7 @@ Use `data/03-prepared-student-burnout-data.sav` for the next analysis. It contai
 
 All data files now share the flat `data/` folder. Keep the original exports unchanged. The SPSS rebuild writes `04-experimental-predictor-rebuild.sav`, separate from the corrected working dataset.
 
-Older SPSS checkpoints have prefixes `90-` and `91-` in `data/`. Previous-survey responses have prefix `92-`; read [their history](97-previous-survey-data-guide.md). They are not responses to the active survey.
+Older SPSS checkpoints have prefixes `90-` and `91-` in `data/`. Previous-survey responses have prefix `92-` and stay outside Git. They are not responses to the active survey.
 
 ## Current model-readiness check
 

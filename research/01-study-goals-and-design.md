@@ -58,7 +58,7 @@ Exclude timestamps, BAT items, and all BAT-derived scores from inputs. The small
 
 Keep encoding, scaling, and tuning inside the training data during evaluation. Report MAE and RMSE, with R-squared as a supporting measure. Explain uncertainty and the limits of internal validation. Do not treat repeated validation folds as independent datasets for Friedman/Nemenyi tests.
 
-Earlier ideas included combined AI or infrastructure scores, tier classification, nonlinear models, and SHAP explanations. They are outside the proposed first experiment. The [historical blueprint](92-original-study-blueprint.md) keeps their formulas and conditions. Do not present them as completed or required work.
+Earlier ideas included combined AI or infrastructure scores, tier classification, nonlinear models, and SHAP explanations. They are outside the proposed first experiment. Do not present them as completed or required work.
 
 Continuation intention can be a separate concurrent research outcome; it does not measure actual later dropout. Any additional analysis needs a written purpose and should be reported separately.
 
