@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this study or its models, please cite it as below.
+title: "Student burnout, study conditions and generative AI: an exploratory prediction study"
+type: software
+authors:
+  - family-names: Omar
+    given-names: Ali
+    affiliation: Lebanese University
+  - family-names: Mestrah
+    given-names: Abdallah
+    affiliation: Lebanese University
+version: 1.0.0
+date-released: "2026-12-25"
+url: https://aliomar139.github.io/student-burnout-genai/
+repository-code: https://github.com/aliomar139/student-burnout-genai
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - academic burnout
+  - generative artificial intelligence
+  - university students
+  - random forest
