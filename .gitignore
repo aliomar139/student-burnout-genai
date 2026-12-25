@@ -115,6 +115,9 @@ __pycache__/
 # Research paper collections & caches
 /DrKassemDanachPapers/
 /ExplainableAIBurnoutPapers/pdfs
+# Full texts belong to their publishers; only the reading list is shared.
+/ExplainableAIBurnoutPapers/md/
+/ExplainableAIBurnoutPapers/*.json
 /ExplainableAI_Student_Burnout_Papers/pdfs
 
 # Participant-level data and diagnostics
