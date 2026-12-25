@@ -28,3 +28,31 @@ jobs:
       - run: python -m pip install -r experiments/dependencies-xgboost.txt
       - run: python -m unittest discover -s experiments -p "test_*.py"
       - run: node --test "demo/*.test.mjs"
+
+  publish:
+    name: Publish the demo page
+    needs: tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - uses: actions/checkout@v7
+      - name: Collect the page and slides
+        run: |
+          mkdir site
+          cp demo/index.html demo/*.css demo/app.js demo/score.js demo/model.json demo/tradeoff.json demo/icon.svg demo/social.png site/
+          cp presentation/spss-first.html site/slides.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
